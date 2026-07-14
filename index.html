@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfect Modals — Could Have, Should Have · Maria Azbel | English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --bg-dark: #1a1714; --bg-warm: #2a2420; --bg-card: #332d27; --bg-card-alt: #3a332d;
+    --text-cream: #f0e6d8; --text-muted: #b8a99a; --text-light: #d4c8b8;
+    --accent-wine: #8b3a4a; --accent-wine-hover: #a34858; --accent-wine-soft: rgba(139,58,74,0.15);
+    --accent-gold: #c4a265; --accent-gold-soft: rgba(196,162,101,0.12);
+    --accent-olive: #6b7c54; --accent-olive-soft: rgba(107,124,84,0.15);
+    --border: #4a403a; --border-light: rgba(74,64,58,0.4);
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Inter', -apple-system, sans-serif;
+    --success: #5a9a6b; --success-soft: rgba(90,154,107,0.15);
+    --error: #c45a5a; --error-soft: rgba(196,90,90,0.15);
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); background: var(--bg-dark); color: var(--text-cream); line-height: 1.7; -webkit-font-smoothing: antialiased; font-size: 16px; }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 2px; }
+
+/* HEADER */
+.page-header { padding: 20px 24px; border-bottom: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; max-width: 900px; margin: 0 auto; }
+.logo { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600; color: var(--text-cream); text-decoration: none; }
+.logo span { color: var(--accent-gold); }
+.lesson-badge { font-size: 0.75rem; color: var(--accent-gold); background: var(--accent-gold-soft); padding: 4px 12px; border-radius: 12px; font-weight: 500; letter-spacing: 0.03em; }
+.btn-print { padding: 6px 14px; font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500; color: var(--text-muted); background: transparent; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; transition: all 0.2s; }
+.btn-print:hover { border-color: var(--accent-gold); color: var(--text-cream); }
+
+/* HERO */
+.lesson-hero { max-width: 900px; margin: 0 auto; padding: 48px 24px 32px; }
+.lesson-tag { display: inline-block; font-size: 0.7rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-gold); margin-bottom: 12px; }
+.lesson-title { font-family: var(--font-serif); font-size: 2.2rem; font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
+.lesson-title em { color: var(--accent-gold); font-style: italic; }
+.lesson-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; max-width: 640px; }
+
+/* TABS */
+.tabs-nav { max-width: 900px; margin: 0 auto; display: flex; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--border-light); -webkit-overflow-scrolling: touch; }
+.tabs-nav::-webkit-scrollbar { display: none; }
+.tab-btn { padding: 11px 16px; font-family: var(--font-sans); font-size: 0.82rem; font-weight: 500; color: var(--text-muted); background: transparent; border: none; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; transition: color 0.2s, border-color 0.2s; margin-bottom: -1px; flex-shrink: 0; }
+.tab-btn:hover { color: var(--text-cream); }
+.tab-btn.active { color: var(--accent-gold); border-bottom-color: var(--accent-gold); }
+
+/* CONTENT */
+.lesson-content { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+.tab-panel { display: none; padding-top: 40px; }
+.tab-panel.active { display: block; }
+
+/* EXERCISE */
+.exercise { margin-bottom: 44px; }
+.exercise-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.exercise-number { width: 32px; height: 32px; background: var(--accent-wine); color: var(--text-cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.82rem; font-weight: 600; flex-shrink: 0; }
+.exercise-title { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; }
+.exercise-instruction { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 22px; padding-left: 44px; line-height: 1.6; }
+.exercise-instruction em { color: var(--accent-gold); font-style: italic; }
+.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; }
+.next-tab-wrap { padding-top: 8px; }
+.reinforcement { font-size: 0.9rem; color: var(--success); margin-top: 14px; min-height: 22px; font-weight: 500; visibility: hidden; }
+.reinforcement.visible { visibility: visible; }
+
+/* INTRO TEXT */
+.intro-text { font-size: 0.95rem; color: var(--text-light); line-height: 1.85; max-width: 700px; margin-bottom: 8px; }
+.intro-text + .intro-text { margin-top: 14px; }
+
+/* STRUCTURE FORMULA */
+.formula-visual { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; padding: 30px 22px; background: var(--bg-warm); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; }
+.formula-box { padding: 13px 20px; border-radius: 8px; font-family: var(--font-serif); font-weight: 700; font-size: 1.05rem; text-align: center; }
+.formula-subject { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-cream); }
+.formula-modal-stack { display: flex; flex-direction: column; gap: 4px; }
+.formula-modal-chip { padding: 5px 16px; background: var(--accent-wine-soft); border: 1px solid var(--accent-wine); border-radius: 6px; color: var(--text-cream); font-size: 0.8rem; font-weight: 600; font-family: var(--font-sans); text-align: center; }
+.formula-plus { color: var(--text-muted); font-size: 1.3rem; font-weight: 300; }
+.formula-have { background: var(--accent-gold-soft); border: 1px solid var(--accent-gold); color: var(--accent-gold); }
+.formula-v3 { background: var(--accent-olive-soft); border: 1px solid var(--accent-olive); color: var(--text-cream); }
+
+/* ACCORDION */
+.accordion-list { display: flex; flex-direction: column; gap: 12px; }
+.accordion-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--bg-card); transition: border-color 0.2s; }
+.accordion-card.open { border-color: var(--accent-gold); }
+.accordion-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; cursor: pointer; user-select: none; }
+.accordion-head:hover { background: var(--bg-card-alt); }
+.accordion-title-wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.accordion-modal { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; color: var(--text-cream); }
+.accordion-tag { font-size: 0.76rem; color: var(--accent-gold); font-style: italic; }
+.accordion-arrow { font-size: 0.85rem; color: var(--text-muted); transition: transform 0.3s; flex-shrink: 0; }
+.accordion-card.open .accordion-arrow { transform: rotate(180deg); }
+.accordion-body { display: none; }
+.accordion-card.open .accordion-body { display: block; }
+.accordion-body-inner { padding: 0 20px 20px; }
+.accordion-example { font-size: 0.88rem; color: var(--text-cream); line-height: 1.6; padding: 10px 14px; background: var(--bg-warm); border-left: 3px solid var(--accent-gold); border-radius: 4px; margin-bottom: 8px; display: flex; align-items: flex-start; gap: 10px; }
+.accordion-example:last-child { margin-bottom: 0; }
+.accordion-example-text { flex: 1; min-width: 0; }
+.accordion-example b { color: var(--accent-gold); }
+
+/* CONTRACTIONS TABLE */
+.contraction-table { width: 100%; border-collapse: collapse; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.contraction-table th { background: var(--bg-warm); color: var(--accent-gold); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 12px 16px; text-align: left; font-weight: 600; }
+.contraction-table td { padding: 11px 16px; border-top: 1px solid var(--border-light); font-size: 0.9rem; vertical-align: middle; }
+.ct-full { color: var(--text-cream); font-weight: 600; }
+.ct-casual { color: var(--text-light); }
+.ct-slang { color: var(--accent-gold); font-style: italic; }
+.ct-cell { display: flex; align-items: center; gap: 8px; }
+
+/* WARM-UP READ LIST */
+.warmup-list { display: flex; flex-direction: column; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.warmup-row { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--border-light); font-size: 0.89rem; color: var(--text-light); line-height: 1.6; }
+.warmup-row:last-child { border-bottom: none; }
+.warmup-num { color: var(--accent-wine); font-weight: 600; font-size: 0.74rem; margin-right: 4px; }
+.warmup-row b { color: var(--accent-gold); }
+
+/* SPEAK BUTTON */
+.speak-btn { width: 30px; height: 30px; background: var(--bg-dark); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.8rem; transition: border-color 0.2s; flex-shrink: 0; user-select: none; }
+.speak-btn:hover { border-color: var(--accent-gold); }
+.speak-btn.playing { border-color: var(--accent-wine); animation: pulse 0.6s ease-in-out infinite alternate; }
+@keyframes pulse { from { transform: scale(1); } to { transform: scale(1.15); } }
+
+/* REVEAL EXPLANATION */
+.reveal-card { padding: 20px 22px; margin-bottom: 12px; }
+.reveal-example { font-family: var(--font-serif); font-size: 1.1rem; font-style: italic; color: var(--text-cream); line-height: 1.5; margin-bottom: 12px; }
+.reveal-btn { background: transparent; border: 1px solid var(--border); color: var(--accent-gold); font-size: 0.78rem; padding: 6px 16px; border-radius: 16px; cursor: pointer; transition: all 0.2s; }
+.reveal-btn:hover { border-color: var(--accent-gold); background: var(--accent-gold-soft); }
+.reveal-box { display: none; font-size: 0.87rem; color: var(--text-light); line-height: 1.7; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-light); }
+.reveal-box.show { display: block; }
+
+/* LISTEN LINK */
+.listen-wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 18px 22px; }
+.listen-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: var(--bg-warm); border: 1px solid var(--border); border-radius: 20px; color: var(--accent-gold); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: all 0.2s; }
+.listen-btn:hover { border-color: var(--accent-gold); background: var(--accent-gold-soft); }
+.listen-note { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+.listen-note em { color: var(--accent-gold); font-style: italic; }
+.listen-note a { color: var(--accent-gold); }
+.audio-embed-wrap { padding: 0; display: flex; justify-content: center; overflow: hidden; border-radius: 8px; }
+.audio-embed-wrap iframe { width: 100%; max-width: 520px; height: 88px; border: none; display: block; }
+
+/* FILL VERB EXERCISE (II) */
+.fill-verb-list { display: flex; flex-direction: column; }
+.fill-verb-row { padding: 14px 20px; border-bottom: 1px solid var(--border-light); }
+.fill-verb-row:last-child { border-bottom: none; }
+.fill-verb-num { font-size: 0.72rem; color: var(--accent-wine); font-weight: 600; margin-bottom: 4px; }
+.fill-verb-sentence { font-size: 0.88rem; color: var(--text-light); margin-bottom: 8px; line-height: 1.55; }
+.fill-verb-sentence .fv-hint { color: var(--accent-gold); font-style: italic; }
+.text-input { width: 100%; padding: 9px 14px; background: var(--bg-dark); border: 1px solid var(--border); border-radius: 6px; color: var(--text-cream); font-family: var(--font-sans); font-size: 0.88rem; line-height: 1.6; outline: none; transition: border-color 0.3s; }
+.text-input:focus { border-color: var(--accent-gold); }
+.text-input::placeholder { color: var(--border); }
+.text-input.correct-i { border-color: var(--success); background: var(--success-soft); }
+.text-input.wrong-i { border-color: var(--error); background: var(--error-soft); }
+
+/* COMPLETE / FREE-WRITE ROWS */
+.complete-list { display: flex; flex-direction: column; }
+.complete-row { padding: 16px 20px; border-bottom: 1px solid var(--border-light); }
+.complete-row:last-child { border-bottom: none; }
+.complete-num { font-size: 0.72rem; color: var(--accent-wine); font-weight: 600; margin-bottom: 5px; }
+.complete-prompt { font-size: 0.89rem; color: var(--text-light); margin-bottom: 10px; line-height: 1.6; }
+.open-q-textarea { width: 100%; min-height: 60px; padding: 11px 15px; background: var(--bg-dark); border: 1px solid var(--border); border-radius: 6px; color: var(--text-cream); font-family: var(--font-sans); font-size: 0.88rem; line-height: 1.65; resize: vertical; outline: none; transition: border-color 0.3s; }
+.open-q-textarea:focus { border-color: var(--accent-gold); }
+.open-q-textarea::placeholder { color: var(--border); }
+.open-q-textarea.sm { min-height: 46px; }
+
+/* COMPREHENSION CARDS (VIII) */
+.comp-card { padding: 22px 24px; margin-bottom: 16px; }
+.comp-num-tag { font-size: 0.7rem; font-weight: 600; color: var(--accent-wine); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+.comp-text { font-size: 0.9rem; color: var(--text-light); line-height: 1.8; margin-bottom: 18px; }
+.comp-text q, .comp-text .q-mark { color: var(--accent-gold); font-style: italic; }
+.comp-q-row { margin-bottom: 14px; }
+.comp-q-row:last-child { margin-bottom: 0; }
+.comp-q-text { font-size: 0.86rem; color: var(--accent-gold); margin-bottom: 7px; font-weight: 500; }
+
+/* OPEN QUESTIONS FLOW */
+.open-q-item { padding: 24px; }
+.open-q-num { font-size: 0.7rem; font-weight: 600; color: var(--accent-wine); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+.open-q-text { font-size: 0.95rem; color: var(--text-cream); margin-bottom: 16px; line-height: 1.6; }
+.open-q-nav { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.q-dots { display: flex; gap: 5px; margin-bottom: 16px; flex-wrap: wrap; }
+.q-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); transition: background 0.3s; }
+.q-dot.done { background: var(--success); }
+.q-dot.current { background: var(--accent-wine); }
+
+/* BUTTONS */
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 6px; font-family: var(--font-sans); font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: all 0.2s; border: none; }
+.btn-primary { background: var(--accent-wine); color: var(--text-cream); }
+.btn-primary:hover { background: var(--accent-wine-hover); }
+.btn-outline { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+.btn-outline:hover { border-color: var(--accent-gold); color: var(--text-cream); }
+.btn-next-tab { background: transparent; color: var(--accent-gold); border: 1px solid var(--accent-gold); }
+.btn-next-tab:hover { background: var(--accent-gold-soft); }
+.btn-actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+
+/* PRINT ANSWERS — hidden online, shown in print */
+.print-answers { display: none; }
+.print-a-row { padding: 6px 0; border-bottom: 1px solid var(--border-light); break-inside: avoid; }
+.print-a-q { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 4px; line-height: 1.4; }
+.print-a-q strong { color: var(--accent-gold); }
+.print-a-num { font-size: 0.72rem; color: var(--accent-wine); font-weight: 600; margin-right: 4px; }
+.print-a-answer { font-size: 0.88rem; color: var(--text-cream); line-height: 1.5; font-style: italic; }
+.print-a-line { border-bottom: 1px solid var(--border-light); height: 20px; margin-top: 2px; }
+
+.end-card { text-align: center; padding: 48px 24px; background: var(--bg-warm); border: 1px solid var(--border); border-radius: 12px; margin-top: 8px; }
+.end-card-icon { font-size: 2.5rem; margin-bottom: 12px; }
+.end-card-title { font-family: var(--font-serif); font-size: 1.3rem; color: var(--text-cream); margin-bottom: 8px; }
+.end-card-text { font-size: 0.9rem; color: var(--text-muted); max-width: 480px; margin: 0 auto; }
+.page-footer { max-width: 900px; margin: 0 auto; padding: 20px 24px; font-size: 0.76rem; color: var(--text-muted); border-top: 1px solid var(--border-light); }
+
+/* ===================== PRINT ===================== */
+@media print {
+    @page { size: A4; margin: 12mm 14mm 12mm 14mm; }
+    :root {
+        --bg-dark: #ffffff; --bg-warm: #f8f6f2; --bg-card: #ffffff;
+        --text-cream: #1a1714; --text-muted: #5a5248; --text-light: #3a3530;
+        --accent-wine: #7a2535; --accent-gold: #8a6820;
+        --accent-olive: #4a5a38;
+        --border: #ccc8c0; --border-light: #ddd8d0;
+        --success: #2e6e42; --error: #8b2020;
+    }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { font-size: 8.5pt; line-height: 1.4; background: #fff; color: #1a1714; }
+
+    .tabs-nav, .btn-print, .btn-next-tab, .next-tab-wrap,
+    .btn-actions, .reinforcement, .speak-btn, .end-card,
+    .q-dots, .open-q-nav, #couldOwnContainer, #shouldOwnContainer,
+    .listen-btn, .reveal-btn, .accordion-arrow, .audio-embed-wrap, .listen-wrap { display: none !important; }
+
+    .tab-panel { display: block !important; padding-top: 0 !important; }
+    .print-answers { display: block !important; }
+    .lesson-content { padding: 0 !important; }
+    .tab-panel + .tab-panel { border-top: none; margin-top: 22pt; padding-top: 0; }
+    .exercise { margin-top: 0; margin-bottom: 14pt; padding-top: 0; break-inside: avoid-page; }
+    .exercise-header { margin-bottom: 5px; gap: 8px; }
+
+    header { break-inside: avoid; }
+    .page-header { padding: 6px 0 7px; border-bottom: 1.5pt solid #1a1714; margin-bottom: 8px; }
+    .logo { font-size: 10pt; }
+    .lesson-badge { font-size: 7pt; padding: 2px 7px; }
+
+    .lesson-hero { padding: 0 0 10px; }
+    .lesson-tag { font-size: 6.5pt; margin-bottom: 3px; }
+    .lesson-title { font-size: 14pt; margin-bottom: 5px; line-height: 1.15; }
+    .lesson-desc { font-size: 7.5pt; color: #5a5248; display: block !important; }
+
+    .exercise-number { width: 18px; height: 18px; font-size: 7pt; background: #7a2535 !important; color: #fff !important; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .exercise-title { font-size: 10.5pt; line-height: 1.2; }
+    .exercise-instruction { font-size: 7.5pt; margin-bottom: 7px; padding-left: 26px; color: #5a5248; line-height: 1.4; }
+    .card { border: 0.5pt solid #ccc8c0 !important; border-radius: 3px; background: #fff !important; }
+
+    .intro-text { font-size: 7.5pt !important; line-height: 1.5 !important; }
+
+    .formula-visual { padding: 10pt !important; gap: 6px !important; }
+    .formula-box { padding: 6px 10px !important; font-size: 8pt !important; }
+    .formula-modal-chip { font-size: 6.5pt !important; padding: 3px 8px !important; }
+
+    .accordion-card { border: 0.5pt solid #ccc8c0 !important; break-inside: avoid; margin-bottom: 6pt; }
+    .accordion-head { padding: 7px 10px !important; }
+    .accordion-modal { font-size: 9pt !important; }
+    .accordion-tag { font-size: 6.5pt !important; }
+    .accordion-body { display: block !important; }
+    .accordion-body-inner { padding: 0 10px 8px !important; }
+    .accordion-example { font-size: 7pt !important; padding: 5px 8px !important; margin-bottom: 4px !important; }
+
+    .contraction-table th { font-size: 6.5pt !important; padding: 6px 8px !important; }
+    .contraction-table td { font-size: 7.5pt !important; padding: 5px 8px !important; }
+
+    .warmup-row { padding: 5px 10px !important; font-size: 7.5pt !important; border-bottom: 0.4pt solid #ddd8d0 !important; }
+    .warmup-num { font-size: 6.5pt !important; }
+
+    .reveal-card { padding: 8px 10px !important; margin-bottom: 6pt; break-inside: avoid; }
+    .reveal-example { font-size: 8.5pt !important; margin-bottom: 5px !important; }
+    .reveal-box { display: block !important; font-size: 7.3pt !important; margin-top: 5px !important; padding-top: 5px !important; }
+
+    .listen-wrap { padding: 8px 10px !important; }
+    .listen-note { font-size: 7pt !important; }
+
+    .fill-verb-row { padding: 6px 10px !important; border-bottom: 0.4pt solid #ddd8d0 !important; }
+    .fill-verb-num { font-size: 7pt !important; }
+    .fill-verb-sentence { font-size: 7.5pt !important; margin-bottom: 4px !important; }
+    .text-input { border: none !important; border-bottom: 0.75pt solid #888 !important; border-radius: 0 !important; background: transparent !important; padding: 2px 0 !important; font-size: 7.5pt !important; height: 15px !important; color: transparent !important; }
+
+    .complete-row { padding: 6px 10px !important; border-bottom: 0.4pt solid #ddd8d0 !important; }
+    .complete-num { font-size: 7pt !important; margin-bottom: 2px !important; }
+    .complete-prompt { font-size: 7.5pt !important; margin-bottom: 4px !important; }
+    .open-q-textarea { display: none !important; }
+
+    .comp-card { padding: 8px 10px !important; margin-bottom: 8pt; break-inside: avoid; }
+    .comp-num-tag { font-size: 6.5pt !important; margin-bottom: 4px !important; }
+    .comp-text { font-size: 7.5pt !important; margin-bottom: 7px !important; }
+    .comp-q-text { font-size: 7.3pt !important; margin-bottom: 2px !important; }
+
+    .print-a-row { padding: 5px 0 !important; border-bottom: 0.4pt solid #ddd8d0 !important; break-inside: avoid; }
+    .print-a-q { font-size: 7.5pt !important; color: #5a5248 !important; margin-bottom: 3px !important; line-height: 1.4 !important; }
+    .print-a-num { font-size: 7pt !important; color: #7a2535 !important; font-weight: 700 !important; }
+    .print-a-answer { font-size: 8pt !important; color: #1a1714 !important; font-style: italic !important; line-height: 1.5 !important; }
+    .print-a-line { border-bottom: 0.5pt solid #ccc !important; height: 14px !important; margin-top: 2px !important; }
+
+    .page-footer { padding: 6px 0 !important; font-size: 6.5pt !important; border-top: 0.5pt solid #ccc !important; margin-top: 10px !important; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="page-header">
+        <a href="#" class="logo">Maria Azbel <span>| English</span></a>
+        <div style="display:flex;align-items:center;gap:10px;">
+            <span class="lesson-badge">#perfect_modals</span>
+            <button class="btn-print" onclick="preparePrint()" title="Save as PDF / Print">🖨 Print</button>
+        </div>
+    </div>
+</header>
+
+<div class="lesson-hero">
+    <div class="lesson-tag">Grammar Lesson · Perfect Modals</div>
+    <h1 class="lesson-title">Perfect Modals — <em>Could Have, Should Have</em></h1>
+    <p class="lesson-desc">Could have, would have, should have, might have, must have — the modals that let us travel back in time and talk about the past that never quite happened.</p>
+</div>
+
+<nav class="tabs-nav">
+    <button class="tab-btn active" data-tab="theory">0. Theory</button>
+    <button class="tab-btn" data-tab="could">I. Could Have</button>
+    <button class="tab-btn" data-tab="should">II. Should Have</button>
+</nav>
+
+<main class="lesson-content">
+
+<!-- ============ TAB 0: THEORY ============ -->
+<div class="tab-panel active" id="tab-theory">
+
+    <div class="exercise">
+        <p class="intro-text">How often do you think about the past and wish you had made a different decision? Or regret an outcome? Or wonder how life might be different now if you had made a different choice?</p>
+        <p class="intro-text">It's natural for us to reflect on the past and experience a mix of emotions and thoughts about it. When we want to express those feelings, <b style="color:var(--accent-gold)">perfect modals</b> are the ideal way to do so. While the simple past tells us what happened, perfect modals go further — they let us express our <em style="color:var(--accent-gold)">thoughts and feelings</em> about the past.</p>
+    </div>
+
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">§</div><h2 class="exercise-title">The Structure</h2></div>
+        <p class="exercise-instruction">Every perfect modal follows exactly the same pattern.</p>
+        <div class="formula-visual">
+            <div class="formula-box formula-subject">SUBJECT</div>
+            <span class="formula-plus">+</span>
+            <div class="formula-modal-stack">
+                <span class="formula-modal-chip">COULD</span>
+                <span class="formula-modal-chip">WOULD</span>
+                <span class="formula-modal-chip">SHOULD</span>
+                <span class="formula-modal-chip">MIGHT</span>
+                <span class="formula-modal-chip">MUST</span>
+            </div>
+            <span class="formula-plus">+</span>
+            <div class="formula-box formula-have">HAVE</div>
+            <span class="formula-plus">+</span>
+            <div class="formula-box formula-v3">V3</div>
+        </div>
+    </div>
+
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">?</div><h2 class="exercise-title">Five Modals, Five Meanings</h2></div>
+        <p class="exercise-instruction">Tap a modal to reveal what it means and see it in action.</p>
+        <div class="accordion-list" id="modalAccordion"></div>
+    </div>
+
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">🔊</div><h2 class="exercise-title">Pronunciation Tip</h2></div>
+        <p class="exercise-instruction">In spoken communication, we usually contract perfect modals. Click 🔊 to hear each form.</p>
+        <table class="contraction-table">
+            <thead><tr><th>Full form</th><th>Casual</th><th>Slang</th></tr></thead>
+            <tbody id="contractionBody"></tbody>
+        </table>
+    </div>
+
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">A</div><h2 class="exercise-title">Warm-Up: Practice Reading</h2></div>
+        <p class="exercise-instruction">Read each sentence aloud, paying attention to the perfect modal in bold.</p>
+        <div class="warmup-list" id="warmupList"></div>
+    </div>
+
+    <div class="next-tab-wrap"><button class="btn btn-next-tab" onclick="goToTab('could')">Start with Could Have →</button></div>
+</div>
+
+<!-- ============ TAB I: COULD HAVE ============ -->
+<div class="tab-panel" id="tab-could">
+
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">i</div><h2 class="exercise-title">Could Have — Past Possibility</h2></div>
+        <p class="exercise-instruction">"Could have" expresses the idea that something was <em>possible</em> in the past — a chance existed, but we're not sure whether it actually happened. That possibility is almost always tied to a <em>resource</em> the person had or lacked — time, skill, money, information, and so on.</p>
+        <div class="card reveal-card">
+            <p class="reveal-example">She <b style="color:var(--accent-gold)">could have missed</b> the train.</p>
+            <button class="reveal-btn" onclick="toggleReveal(this)">Why? 🔍</button>
+            <div class="reveal-box">"Could have" indicates that there was a possibility she didn't catch the train. It suggests missing the train was one of the potential outcomes, but the sentence doesn't confirm whether she actually missed it or not — the possibility stays open.</div>
+        </div>
+        <div class="card reveal-card">
+            <p class="reveal-example">He <b style="color:var(--accent-gold)">could have won</b> the competition if he had trained harder.</p>
+            <button class="reveal-btn" onclick="toggleReveal(this)">Why? 🔍</button>
+            <div class="reveal-box">Here, "could have" suggests winning was a possibility for him if he had trained harder — but the sentence also implies he didn't train hard enough (a resource — effort/time — he didn't use), and as a result, he didn't win. It highlights a missed opportunity due to a lack of effort.</div>
+        </div>
+    </div>
+
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">0</div><h2 class="exercise-title">Automate Using Could Have</h2></div>
+        <p class="exercise-instruction">Listen to the recording. You'll hear verbs in their initial form — your task is to say them with <em>could have + V3</em>. <span class="fv-hint">Example: go → (you) could have gone.</span></p>
+        <div class="card audio-embed-wrap">
+            <iframe src="https://drive.google.com/file/d/1aRx3E3Slobfmj5xOBG8doOCVHxHEtgKu/preview" allow="autoplay" title="Could have — automate recording"></iframe>
+        </div>
+    </div>
+
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">I</div><h2 class="exercise-title">Read &amp; Notice</h2></div>
+        <p class="exercise-instruction">Read the following sentences, paying attention to the construction in bold.</p>
+        <div class="warmup-list" id="couldReadList"></div>
+    </div>
+
+
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">II</div><h2 class="exercise-title">Fill in the Blanks</h2></div>
+        <p class="exercise-instruction">Complete each sentence with the correct form of <em>could have</em> and the given verb. <span class="fv-hint">Example: He ___ the competition if he had trained harder. (to win) → He could have won the competition if he had trained harder.</span></p>
+        <div class="card fill-verb-list" id="couldFillList"></div>
+        <div class="btn-actions">
+            <button class="btn btn-primary" onclick="checkCouldFill()">Check answers</button>
+            <button class="btn btn-outline" onclick="resetCouldFill()">Reset</button>
+        </div>
+        <div class="reinforcement" id="cfill-reinforcement"></div>
+        <div class="print-answers" id="printCouldFill" style="display:none;"></div>
+    </div>
+
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">III</div><h2 class="exercise-title">Rewrite Using "Could Have"</h2></div>
+        <p class="exercise-instruction">Rewrite each sentence to express past possibility. <span class="fv-hint">Example: He didn't train hard, so he didn't win the competition. → He could have won the competition if he had trained harder.</span></p>
+        <div class="card complete-list" id="couldRewriteList"></div>
+        <div class="print-answers" id="printCouldRewrite" style="display:none;"></div>
+    </div>
+
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">IV</div><h2 class="exercise-title">Create Your Own</h2></div>
+        <p class="exercise-instruction">Write 10 sentences using "could have" + a past participle to express past possibility. Use different subjects and contexts each time.</p>
+        <div id="couldOwnContainer"></div>
+        <div class="print-answers" id="printCouldOwn" style="display:none;"></div>
+    </div>
+
+    <div class="next-tab-wrap"><button class="btn btn-next-tab" onclick="goToTab('should')">Next: Should Have →</button></div>
+</div>
+
+<!-- ============ TAB II: SHOULD HAVE ============ -->
+<div class="tab-panel" id="tab-should">
+
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">ii</div><h2 class="exercise-title">Should Have — Regret &amp; Advice</h2></div>
+        <p class="exercise-instruction">"Should have" expresses <em>regret</em> about our own past choices, or gives <em>advice/feedback</em> about someone else's — always with hindsight, always implying a better option existed.</p>
+        <div class="card reveal-card">
+            <p class="reveal-example">I <b style="color:var(--accent-gold)">should have studied</b> more for the exam.</p>
+            <button class="reveal-btn" onclick="toggleReveal(this)">Why? 🔍</button>
+            <div class="reveal-box"><b style="color:var(--accent-gold);font-style:normal;">Regret in the past.</b> The speaker is acknowledging a mistake or a less-than-optimal choice, and wishes they had acted differently: "I didn't do well because I didn't prepare enough."</div>
+        </div>
+        <div class="card reveal-card">
+            <p class="reveal-example">You <b style="color:var(--accent-gold)">should have called</b> the customer before making changes to the order.</p>
+            <button class="reveal-btn" onclick="toggleReveal(this)">Why? 🔍</button>
+            <div class="reveal-box"><b style="color:var(--accent-gold);font-style:normal;">Advice / feedback in the past.</b> The speaker is suggesting a better course of action that could have led to a more favorable outcome — often used when reflecting on someone else's decisions.</div>
+        </div>
+    </div>
+
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">0</div><h2 class="exercise-title">Automate Using Should Have</h2></div>
+        <p class="exercise-instruction">Listen to the recording. You'll hear verbs in their initial form — your task is to say them with <em>should have + V3</em>. <span class="fv-hint">Example: go → (you) should have gone.</span></p>
+        <div class="card audio-embed-wrap">
+            <iframe src="https://drive.google.com/file/d/1K-ysSMm89m4q4QEGB6y0Ka7IZiKF6IKD/preview" allow="autoplay" title="Should have — automate recording"></iframe>
+        </div>
+    </div>
+
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">V</div><h2 class="exercise-title">Read &amp; Notice</h2></div>
+        <p class="exercise-instruction">Read the following sentences, paying attention to the construction in bold.</p>
+        <div class="warmup-list" id="shouldReadList"></div>
+    </div>
+
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">VI</div><h2 class="exercise-title">Express Regret</h2></div>
+        <p class="exercise-instruction">Look at each situation and write a sentence using "should have" to express regret. <span class="fv-hint">Example: You missed the last train home. → I should have left work earlier to catch the train.</span></p>
+        <div class="card complete-list" id="shouldRegretList"></div>
+        <div class="print-answers" id="printShouldRegret" style="display:none;"></div>
+    </div>
+
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">VII</div><h2 class="exercise-title">Give Advice</h2></div>
+        <p class="exercise-instruction">Provide advice for each situation using "should have." <span class="fv-hint">Example: Your sibling missed the last train home because they left too late. → You should have left the house earlier to catch the last train home.</span></p>
+        <div class="card complete-list" id="shouldAdviceList"></div>
+        <div class="print-answers" id="printShouldAdvice" style="display:none;"></div>
+    </div>
+
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">VIII</div><h2 class="exercise-title">Read &amp; Answer</h2></div>
+        <p class="exercise-instruction">Read each short text and answer the questions.</p>
+        <div id="shouldReadingContainer"></div>
+        <div class="print-answers" id="printShouldReading" style="display:none;"></div>
+    </div>
+
+    <div class="exercise">
+        <div class="exercise-header"><div class="exercise-number">IX</div><h2 class="exercise-title">Create Your Own</h2></div>
+        <p class="exercise-instruction">Write 10 sentences using "should have" + a past participle to express past possibility, regret, or advice. Use different subjects and contexts each time.</p>
+        <div id="shouldOwnContainer"></div>
+        <div class="print-answers" id="printShouldOwn" style="display:none;"></div>
+    </div>
+
+    <div class="end-card">
+        <div class="end-card-icon">🕰️</div>
+        <div class="end-card-title">Well done!</div>
+        <p class="end-card-text">You've traveled through past possibility, regret, and advice with perfect modals. Print this page anytime to review your answers on paper.</p>
+    </div>
+</div>
+
+</main>
+
+<footer class="page-footer">Maria Azbel | English — Perfect Modals: Could Have, Should Have</footer>
+
+<script>
+// ── TABS ──
+function goToTab(name) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelector(`[data-tab="${name}"]`).classList.add('active');
+    document.getElementById('tab-' + name).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => goToTab(btn.dataset.tab)));
+
+// ── VOICE ──
+let femaleVoice = null, currentBtn = null, currentUtterance = null;
+function loadVoices() {
+    const voices = window.speechSynthesis.getVoices(); if (!voices.length) return;
+    const preferred = ['Samantha','Google US English','Microsoft Aria Online','Microsoft Aria','Microsoft Jenny Online','Karen','Moira','Tessa'];
+    for (const name of preferred) { const v = voices.find(v => v.name.includes(name)); if (v) { femaleVoice = v; return; } }
+    femaleVoice = voices.find(v => v.lang === 'en-US') || null;
+}
+window.speechSynthesis.onvoiceschanged = loadVoices; loadVoices();
+function speak(text, btn) {
+    if (!femaleVoice) loadVoices();
+    if (currentUtterance) { window.speechSynthesis.cancel(); if (currentBtn) { currentBtn.textContent = '🔊'; currentBtn.classList.remove('playing'); } if (currentBtn === btn) { currentUtterance = null; currentBtn = null; return; } }
+    const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.85; u.pitch = 1.05; if (femaleVoice) u.voice = femaleVoice;
+    const done = () => { btn.textContent = '🔊'; btn.classList.remove('playing'); currentUtterance = null; currentBtn = null; };
+    u.onend = done; u.onerror = done; btn.textContent = '🔉'; btn.classList.add('playing'); currentUtterance = u; currentBtn = btn; window.speechSynthesis.speak(u);
+}
+function speakBtnHTML(text, speechText) {
+    const say = (speechText || text).replace(/'/g,"\\'");
+    return `<button class="speak-btn" onclick="speak('${say}',this)">🔊</button>`;
+}
+// Some informal contractions get mis-read by speech engines (e.g. "musta" as "moo-sta").
+// This map supplies a phonetic respelling used only for the spoken audio.
+const SPEECH_PHONETIC = { "coulda": "cudduh", "woulda": "wooduh", "shoulda": "shudduh", "mighta": "mytuh", "musta": "mustuh" };
+function speechFor(text) { return SPEECH_PHONETIC[text.toLowerCase()] || text; }
+
+// ── REVEAL TOGGLE ──
+function toggleReveal(btn) {
+    const box = btn.nextElementSibling;
+    const open = box.classList.toggle('show');
+    btn.textContent = open ? 'Hide explanation ✕' : 'Why? 🔍';
+}
+
+// ── MODAL ACCORDION (Tab 0) ──
+const MODALS = [
+    { modal: "COULD HAVE", tag: "for past possibility", ex1: "She could have missed the train.", ex2: "He could have won the competition if he had trained harder." },
+    { modal: "WOULD HAVE", tag: "for wants/preferences/hypothetical situations", ex1: "He would have been happy to get the job offer.", ex2: "I would have loved to travel more when I was younger." },
+    { modal: "SHOULD HAVE", tag: "for regret or advice/feedback in the past", ex1: "I should have set an alarm to help me wake up on time.", ex2: "I think you should've included the notes on trends." },
+    { modal: "MIGHT HAVE", tag: "for uncertain possibility — less than \"could have\"", ex1: "She might have forgotten about the meeting because her schedule was quite busy.", ex2: "They might have missed the train if the traffic had been heavier." },
+    { modal: "MUST HAVE", tag: "for deduction in the past — we have some evidence", ex1: "She must have left early because her desk is empty and the lights are off.", ex2: "They must have studied really hard to score so well on the challenging exam." },
+];
+document.getElementById('modalAccordion').innerHTML = MODALS.map((m,i) => `
+    <div class="accordion-card" id="acc${i}">
+        <div class="accordion-head" onclick="toggleAccordion(${i})">
+            <div class="accordion-title-wrap">
+                <span class="accordion-modal">${m.modal}</span>
+                <span class="accordion-tag">${m.tag}</span>
+            </div>
+            <span class="accordion-arrow">▾</span>
+        </div>
+        <div class="accordion-body">
+            <div class="accordion-body-inner">
+                <div class="accordion-example"><span class="accordion-example-text">${m.ex1.replace(/(could have|would have|should have|should've|might have|must have)/i,'<b>$1</b>')}</span>${speakBtnHTML(m.ex1)}</div>
+                <div class="accordion-example"><span class="accordion-example-text">${m.ex2.replace(/(could have|would have|should have|should've|might have|must have)/i,'<b>$1</b>')}</span>${speakBtnHTML(m.ex2)}</div>
+            </div>
+        </div>
+    </div>`).join('');
+function toggleAccordion(i) { document.getElementById('acc'+i).classList.toggle('open'); }
+
+// ── CONTRACTIONS TABLE (Tab 0) ──
+const CONTRACTIONS = [
+    { full: "could have", casual: "could've", slang: "coulda" },
+    { full: "would have", casual: "would've", slang: "woulda" },
+    { full: "should have", casual: "should've", slang: "shoulda" },
+    { full: "might have", casual: "might've", slang: "mighta" },
+    { full: "must have", casual: "must've", slang: "musta" },
+];
+document.getElementById('contractionBody').innerHTML = CONTRACTIONS.map(c => `
+    <tr>
+        <td class="ct-full"><div class="ct-cell">${c.full} ${speakBtnHTML(c.full)}</div></td>
+        <td class="ct-casual"><div class="ct-cell">${c.casual} ${speakBtnHTML(c.casual)}</div></td>
+        <td class="ct-slang"><div class="ct-cell">${c.slang} ${speakBtnHTML(c.slang, speechFor(c.slang))}</div></td>
+    </tr>`).join('');
+
+// ── WARM-UP READ LIST (Tab 0) ──
+const WARMUP = [
+    "She could've missed the train.",
+    "He coulda won the competition if he had trained harder.",
+    "I should've been more mindful of the time.",
+    "I shoulda set an alarm to help me wake up on time.",
+    "I think you should've included the notes on trends.",
+    "He would've been happy to get the job offer.",
+    "I woulda loved to travel more when I was younger.",
+    "She might've forgotten about the meeting because her schedule was quite busy.",
+    "They mighta missed the train if the traffic had been heavier.",
+    "She must've left early because her desk is empty and the lights are off.",
+    "They musta studied really hard to score so well on the challenging exam.",
+];
+function renderWarmup(containerId, list, pattern) {
+    document.getElementById(containerId).innerHTML = list.map((s,i) => `
+        <div class="warmup-row"><span><span class="warmup-num">${i+1}.</span>${s.replace(pattern,'<b>$1</b>')}</span></div>`).join('');
+}
+const SLANG_PATTERN = /(could've|coulda|should've|shoulda|would've|woulda|might've|mighta|must've|musta)/i;
+renderWarmup('warmupList', WARMUP, SLANG_PATTERN);
+
+// ── COULD HAVE: READ & NOTICE (Ex. I) ──
+const COULD_READ = [
+    "She could have become a doctor if she had pursued a medical degree.",
+    "They could have visited the museum yesterday, but they chose to go to the park instead.",
+    "He could have finished the project earlier if he had managed his time better.",
+    "The restaurant could have been amazing if they had improved their service.",
+    "I could have baked cookies for the party, but I ran out of time.",
+    "They could have avoided the traffic jam if they had taken a different route.",
+    "She could have won the race if she had started running faster from the beginning.",
+    "We could have missed the last train if we hadn't hurried to the station.",
+];
+renderWarmup('couldReadList', COULD_READ, /(could have)/i);
+
+// ── COULD HAVE: FILL IN THE BLANKS (Ex. II) ──
+const COULD_FILL = [
+    { sentence: "She ___ the train if she had left home late.", hint: "to miss", accept: ["could have missed","could've missed"] },
+    { sentence: "They ___ the accident if they had been more careful.", hint: "to avoid", accept: ["could have avoided","could've avoided"] },
+    { sentence: "I ___ the assignment earlier if I had started sooner.", hint: "to finish", accept: ["could have finished","could've finished"] },
+    { sentence: "He ___ in the interview if he had prepared more.", hint: "to succeed", accept: ["could have succeeded","could've succeeded"] },
+    { sentence: "We ___ the museum if we had known it was open.", hint: "to visit", accept: ["could have visited","could've visited"] },
+];
+document.getElementById('couldFillList').innerHTML = COULD_FILL.map((f,i) => `
+    <div class="fill-verb-row">
+        <div class="fill-verb-num">${i+1}.</div>
+        <div class="fill-verb-sentence">${f.sentence} <span class="fv-hint">(${f.hint})</span></div>
+        <input type="text" class="text-input" id="cf${i}" placeholder="Type your answer...">
+    </div>`).join('');
+function normalizeAns(s) { return s.toLowerCase().trim().replace(/['’.,!?]/g,'').replace(/\s+/g,' '); }
+function checkCouldFill() {
+    let allCorrect = true;
+    COULD_FILL.forEach((f,i) => {
+        const inp = document.getElementById('cf'+i);
+        const val = normalizeAns(inp.value);
+        const ok = f.accept.some(a => normalizeAns(a) === val);
+        inp.classList.remove('correct-i','wrong-i');
+        if (val) inp.classList.add(ok ? 'correct-i' : 'wrong-i');
+        if (!ok) allCorrect = false;
+    });
+    const r = document.getElementById('cfill-reinforcement');
+    r.classList.add('visible');
+    r.textContent = allCorrect ? '✨ Perfect! All correct.' : 'Some answers need another look — check the highlighted ones.';
+    r.style.color = allCorrect ? 'var(--success)' : 'var(--accent-gold)';
+}
+function resetCouldFill() {
+    COULD_FILL.forEach((_,i) => { const inp = document.getElementById('cf'+i); inp.value=''; inp.classList.remove('correct-i','wrong-i'); });
+    document.getElementById('cfill-reinforcement').classList.remove('visible');
+}
+
+// ── COULD HAVE: REWRITE (Ex. III) ──
+const COULD_REWRITE = [
+    { prompt: "I didn't study for the test, so I failed." },
+    { prompt: "They didn't take an umbrella, so they got wet." },
+    { prompt: "She didn't bring her phone, so she couldn't call us." },
+    { prompt: "He didn't ask for help, so he struggled with the task." },
+    { prompt: "We didn't check the weather forecast, so we didn't know it would rain." },
+];
+document.getElementById('couldRewriteList').innerHTML = COULD_REWRITE.map((r,i) => `
+    <div class="complete-row">
+        <div class="complete-num">${i+1}.</div>
+        <div class="complete-prompt">${r.prompt}</div>
+        <textarea class="open-q-textarea sm cr-textarea" placeholder="Rewrite using could have..."></textarea>
+    </div>`).join('');
+
+// ── COULD HAVE: CREATE YOUR OWN (Ex. IV) — open-q flow ──
+const CO_PROMPTS = Array.from({length:10}, (_,i) => `Write sentence #${i+1} using "could have" + a past participle. Use a different subject and situation each time.`);
+const coAnswers = new Array(CO_PROMPTS.length).fill(''); let currentCO = 0;
+function renderCO(idx) {
+    const isLast = idx === CO_PROMPTS.length - 1;
+    const dots = CO_PROMPTS.map((_,i) => `<div class="q-dot${i<idx?' done':i===idx?' current':''}"></div>`).join('');
+    document.getElementById('couldOwnContainer').innerHTML = `
+        <div class="q-dots">${dots}</div>
+        <div class="card open-q-item">
+            <div class="open-q-num">Sentence ${idx+1} of ${CO_PROMPTS.length}</div>
+            <p class="open-q-text">${CO_PROMPTS[idx]}</p>
+            <textarea class="open-q-textarea" id="cota" placeholder="Your sentence...">${coAnswers[idx]}</textarea>
+            <div class="open-q-nav">
+                ${idx > 0 ? `<button class="btn btn-outline" onclick="coSave(${idx});renderCO(${idx-1})">← Back</button>` : ''}
+                ${!isLast
+                    ? `<button class="btn btn-primary" onclick="coSave(${idx});renderCO(${idx+1})">Next →</button><button class="btn btn-outline" onclick="renderCO(${idx+1})">Skip</button>`
+                    : `<button class="btn btn-primary" onclick="coSave(${idx});coFinish(true)">Finish ✓</button><button class="btn btn-outline" onclick="coFinish(false)">Skip &amp; Finish</button>`}
+            </div>
+        </div>`;
+}
+function coSave(idx) { const ta = document.getElementById('cota'); if (ta) coAnswers[idx] = ta.value; }
+function coFinish(saved) {
+    if (saved) coSave(currentCO);
+    const has = coAnswers.some(a => a.trim().length > 0);
+    document.getElementById('couldOwnContainer').innerHTML = `
+        <div class="card open-q-item" style="text-align:center;padding:32px 24px;">
+            <div style="font-size:2rem;margin-bottom:12px;">${has ? '🌟' : '😴'}</div>
+            <p style="font-size:0.95rem;color:var(--text-muted);line-height:1.7;margin-bottom:20px;">
+                ${has ? "Wonderful! Writing your own sentences is the fastest path to fluency." : "Not this time — the exercise will be here when you're ready."}</p>
+            <button class="btn btn-outline" onclick="coRevise()" style="margin:0 auto;">← Revise answers</button>
+        </div>`;
+}
+function coRevise() { const l = coAnswers.reduce((x,a,i) => a.trim() ? i : x, 0); currentCO = l; renderCO(currentCO); }
+renderCO(0);
+
+// ── SHOULD HAVE: READ & NOTICE (Ex. V) ──
+const SHOULD_READ = [
+    "She should have finished her assignment by now.",
+    "They should have arrived at the party on time.",
+    "He should have double-checked the instructions before starting.",
+    "We should have listened to the weather forecast; now it's raining.",
+    "The team should have practiced more before the big game.",
+    "I should have bought the concert tickets earlier; they're sold out now.",
+    "He should have studied for the test instead of going out.",
+    "She should have called to confirm the meeting time.",
+];
+renderWarmup('shouldReadList', SHOULD_READ, /(should have)/i);
+
+// ── SHOULD HAVE: EXPRESS REGRET (Ex. VI) ──
+const SHOULD_REGRET = [
+    "You forgot to set an alarm, and now you missed an important meeting.",
+    "Your friend invited you to a party, but you didn't go.",
+    "You didn't double-check the directions and got lost on your way to the event.",
+    "You forgot to bring an umbrella, and now it's raining heavily.",
+    "You failed the exam because you didn't study enough.",
+    "You ate too much junk food and now you're feeling sick.",
+    "You didn't wear sunscreen, and now you have a bad sunburn.",
+    "You lent your friend money without getting it in writing, and now they won't pay you back.",
+    "You didn't back up your important files, and now your computer crashed.",
+    "You ignored your car's warning lights, and now it's broken down.",
+];
+document.getElementById('shouldRegretList').innerHTML = SHOULD_REGRET.map((s,i) => `
+    <div class="complete-row">
+        <div class="complete-num">${i+1}.</div>
+        <div class="complete-prompt">${s}</div>
+        <textarea class="open-q-textarea sm sr-textarea" placeholder="I should have..."></textarea>
+    </div>`).join('');
+
+// ── SHOULD HAVE: GIVE ADVICE (Ex. VII) ──
+const SHOULD_ADVICE = [
+    "Your coworker didn't wear a coat and got sick after being out in the rain.",
+    "Your sister didn't save any money last year, and now she's struggling financially.",
+    "Your cousin ate too much junk food this week, and now he's feeling unwell.",
+    "Your friend didn't prepare for the interview, and he didn't get the job.",
+    "Your colleague didn't ask for help, and he couldn't finish the project on time.",
+    "Your friend didn't lock the door when leaving the house, and a stray animal got in and caused a mess.",
+    "Your colleague didn't listen carefully during the instructions, and now they're struggling to complete the task.",
+    "Your brother didn't water your plants while you were away, and now they're all wilted.",
+    "Your friend didn't read the reviews before booking the hotel, and it turned out to be a terrible experience.",
+    "Your mom didn't follow the recipe carefully, and the cake didn't turn out as expected.",
+];
+document.getElementById('shouldAdviceList').innerHTML = SHOULD_ADVICE.map((s,i) => `
+    <div class="complete-row">
+        <div class="complete-num">${i+1}.</div>
+        <div class="complete-prompt">${s}</div>
+        <textarea class="open-q-textarea sm sa-textarea" placeholder="You should have..."></textarea>
+    </div>`).join('');
+
+// ── SHOULD HAVE: READ & ANSWER (Ex. VIII) ──
+const SHOULD_READING = [
+    {
+        text: "The city was alive with music last night, as a much-anticipated concert rocked the stage. The atmosphere was electric, with fans singing along and dancing to every beat. The band delivered an unforgettable performance, showcasing their talent and passion. Amidst the excitement, I caught up with my friend who had missed the event. \"I should have come to the concert last night,\" he told me with a hint of regret in his voice.",
+        questions: ["What did one of the friends regret?", "What should they have done?"]
+    },
+    {
+        text: "The conference room was abuzz with anticipation as my colleague stepped up to deliver his presentation. The room was filled with attentive colleagues, eager to absorb the information being shared. However, as the slides progressed, some errors and inconsistencies became apparent. After the presentation, as we discussed the content, I offered my insights. \"There were a few mistakes in the slides,\" I pointed out. \"You should have double-checked them before presenting.\" Despite the slip-ups, my colleague took the feedback positively, acknowledging the importance of meticulous preparation.",
+        questions: ["What was the advice to the presenter?", "What should the presenter have done?"]
+    },
+    {
+        text: "As my sister hurriedly left the house, the skies seemed overcast but not particularly threatening. They were in a rush and completely forgot to grab an umbrella on their way out. However, nature had other plans, and a sudden downpour caught them off guard. Returning home dripping wet, she couldn't help but laugh at their oversight. \"You were right,\" she admitted, referring to my earlier suggestion. \"I should have listened to the weather forecast. The rain started pouring right after I stepped out!\"",
+        questions: ["What did the narrator's sister regret?", "What should she have done?"]
+    },
+];
+document.getElementById('shouldReadingContainer').innerHTML = SHOULD_READING.map((t,ti) => `
+    <div class="card comp-card">
+        <div class="comp-num-tag">Text ${ti+1}</div>
+        <p class="comp-text">${t.text}</p>
+        ${t.questions.map((q,qi) => `
+        <div class="comp-q-row">
+            <div class="comp-q-text">${qi+1}. ${q}</div>
+            <textarea class="open-q-textarea sm sq-textarea" data-tid="${ti}" data-qid="${qi}" placeholder="Your answer..."></textarea>
+        </div>`).join('')}
+    </div>`).join('');
+
+// ── SHOULD HAVE: CREATE YOUR OWN (Ex. IX) — open-q flow ──
+const SO_PROMPTS = Array.from({length:10}, (_,i) => `Write sentence #${i+1} using "should have" + a past participle. Use a different subject and situation each time.`);
+const soAnswers = new Array(SO_PROMPTS.length).fill(''); let currentSO = 0;
+function renderSO(idx) {
+    const isLast = idx === SO_PROMPTS.length - 1;
+    const dots = SO_PROMPTS.map((_,i) => `<div class="q-dot${i<idx?' done':i===idx?' current':''}"></div>`).join('');
+    document.getElementById('shouldOwnContainer').innerHTML = `
+        <div class="q-dots">${dots}</div>
+        <div class="card open-q-item">
+            <div class="open-q-num">Sentence ${idx+1} of ${SO_PROMPTS.length}</div>
+            <p class="open-q-text">${SO_PROMPTS[idx]}</p>
+            <textarea class="open-q-textarea" id="sota" placeholder="Your sentence...">${soAnswers[idx]}</textarea>
+            <div class="open-q-nav">
+                ${idx > 0 ? `<button class="btn btn-outline" onclick="soSave(${idx});renderSO(${idx-1})">← Back</button>` : ''}
+                ${!isLast
+                    ? `<button class="btn btn-primary" onclick="soSave(${idx});renderSO(${idx+1})">Next →</button><button class="btn btn-outline" onclick="renderSO(${idx+1})">Skip</button>`
+                    : `<button class="btn btn-primary" onclick="soSave(${idx});soFinish(true)">Finish ✓</button><button class="btn btn-outline" onclick="soFinish(false)">Skip &amp; Finish</button>`}
+            </div>
+        </div>`;
+}
+function soSave(idx) { const ta = document.getElementById('sota'); if (ta) soAnswers[idx] = ta.value; }
+function soFinish(saved) {
+    if (saved) soSave(currentSO);
+    const has = soAnswers.some(a => a.trim().length > 0);
+    document.getElementById('shouldOwnContainer').innerHTML = `
+        <div class="card open-q-item" style="text-align:center;padding:32px 24px;">
+            <div style="font-size:2rem;margin-bottom:12px;">${has ? '🌟' : '😴'}</div>
+            <p style="font-size:0.95rem;color:var(--text-muted);line-height:1.7;margin-bottom:20px;">
+                ${has ? "Wonderful! Writing your own sentences is the fastest path to fluency." : "Not this time — the exercise will be here when you're ready."}</p>
+            <button class="btn btn-outline" onclick="soRevise()" style="margin:0 auto;">← Revise answers</button>
+        </div>`;
+}
+function soRevise() { const l = soAnswers.reduce((x,a,i) => a.trim() ? i : x, 0); currentSO = l; renderSO(currentSO); }
+renderSO(0);
+
+// ── PRINT ──
+function preparePrint() {
+    // Save any live open-q textareas before capturing
+    const cota = document.getElementById('cota'); if (cota) coAnswers[currentCO] = cota.value;
+    const sota = document.getElementById('sota'); if (sota) soAnswers[currentSO] = sota.value;
+
+    // Could Have — Fill in the Blanks (II)
+    document.getElementById('printCouldFill').innerHTML = COULD_FILL.map((f,i) => {
+        const inp = document.getElementById('cf'+i);
+        const val = inp ? inp.value.trim() : '';
+        const isCorrect = inp && inp.classList.contains('correct-i');
+        const isWrong = inp && inp.classList.contains('wrong-i');
+        const color = isCorrect ? '#2e6e42' : isWrong ? '#8b2020' : 'inherit';
+        return `<div class="print-a-row">
+            <div class="print-a-q"><span class="print-a-num">${i+1}.</span>${f.sentence} <em>(${f.hint})</em></div>
+            ${val ? `<div class="print-a-answer" style="color:${color}">${val}${isCorrect?' ✓':isWrong?' ✗':''}</div>` : '<div class="print-a-line"></div>'}
+        </div>`;
+    }).join('');
+
+    // Could Have — Rewrite (III)
+    const crTa = document.querySelectorAll('.cr-textarea');
+    document.getElementById('printCouldRewrite').innerHTML = COULD_REWRITE.map((r,i) => {
+        const val = crTa[i] ? crTa[i].value.trim() : '';
+        return `<div class="print-a-row">
+            <div class="print-a-q"><span class="print-a-num">${i+1}.</span>${r.prompt}</div>
+            ${val ? `<div class="print-a-answer">${val}</div>` : '<div class="print-a-line"></div>'}
+        </div>`;
+    }).join('');
+
+    // Could Have — Create Your Own (IV)
+    document.getElementById('printCouldOwn').innerHTML = CO_PROMPTS.map((p,i) => {
+        const ans = coAnswers[i] ? coAnswers[i].trim() : '';
+        return `<div class="print-a-row">
+            <div class="print-a-q"><span class="print-a-num">${i+1}.</span>Sentence ${i+1}</div>
+            ${ans ? `<div class="print-a-answer">${ans}</div>` : '<div class="print-a-line"></div>'}
+        </div>`;
+    }).join('');
+
+    // Should Have — Regret (VI)
+    const srTa = document.querySelectorAll('.sr-textarea');
+    document.getElementById('printShouldRegret').innerHTML = SHOULD_REGRET.map((s,i) => {
+        const val = srTa[i] ? srTa[i].value.trim() : '';
+        return `<div class="print-a-row">
+            <div class="print-a-q"><span class="print-a-num">${i+1}.</span>${s}</div>
+            ${val ? `<div class="print-a-answer">${val}</div>` : '<div class="print-a-line"></div>'}
+        </div>`;
+    }).join('');
+
+    // Should Have — Advice (VII)
+    const saTa = document.querySelectorAll('.sa-textarea');
+    document.getElementById('printShouldAdvice').innerHTML = SHOULD_ADVICE.map((s,i) => {
+        const val = saTa[i] ? saTa[i].value.trim() : '';
+        return `<div class="print-a-row">
+            <div class="print-a-q"><span class="print-a-num">${i+1}.</span>${s}</div>
+            ${val ? `<div class="print-a-answer">${val}</div>` : '<div class="print-a-line"></div>'}
+        </div>`;
+    }).join('');
+
+    // Should Have — Reading (VIII)
+    const sqTa = document.querySelectorAll('.sq-textarea');
+    let sqHTML = '';
+    SHOULD_READING.forEach((t,ti) => {
+        t.questions.forEach((q,qi) => {
+            const el = Array.from(sqTa).find(e => e.dataset.tid == ti && e.dataset.qid == qi);
+            const val = el ? el.value.trim() : '';
+            sqHTML += `<div class="print-a-row">
+                <div class="print-a-q"><span class="print-a-num">T${ti+1}.${qi+1}</span>${q}</div>
+                ${val ? `<div class="print-a-answer">${val}</div>` : '<div class="print-a-line"></div>'}
+            </div>`;
+        });
+    });
+    document.getElementById('printShouldReading').innerHTML = sqHTML;
+
+    // Should Have — Create Your Own (IX)
+    document.getElementById('printShouldOwn').innerHTML = SO_PROMPTS.map((p,i) => {
+        const ans = soAnswers[i] ? soAnswers[i].trim() : '';
+        return `<div class="print-a-row">
+            <div class="print-a-q"><span class="print-a-num">${i+1}.</span>Sentence ${i+1}</div>
+            ${ans ? `<div class="print-a-answer">${ans}</div>` : '<div class="print-a-line"></div>'}
+        </div>`;
+    }).join('');
+
+    window.print();
+}
+</script>
+</body>
+</html>
